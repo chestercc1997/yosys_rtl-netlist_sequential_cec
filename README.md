@@ -1,0 +1,1 @@
+Yosys and ABC Scripts for sequential equivalence checking between RTL and synthesized netlist

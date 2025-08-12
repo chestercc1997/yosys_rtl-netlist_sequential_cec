@@ -1,0 +1,18 @@
+read_verilog -sv /home/chenchen/yosys/test_case/PPU/rtl/PPU.v
+hierarchy -top PPU
+proc; 
+#opt
+
+prep -auto-top; 
+flatten;
+memory_map;
+techmap;
+dffunmap;
+
+dfflegalize -cell $_DFF_P_ 0
+abc -g AND
+stat;
+delete */t:$print
+clean -purge
+stat;
+write_aiger -zinit -symbols -map /home/chenchen/yosys/syn_ys1/rtl.map /home/chenchen/yosys/syn_ys1/rtl.aig

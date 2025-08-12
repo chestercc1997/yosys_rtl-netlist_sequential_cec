@@ -1,0 +1,10 @@
+=== 开始使用 ABC 进行等价性检查 ===
+Gate AIG: /home/chenchen/yosys/syn_ys1/gate.aig
+RTL AIG:  /home/chenchen/yosys/syn_ys1/rtl.aig
+------------------------------------
+ABC command line: "read /home/chenchen/yosys/syn_ys1/gate.aig; init -z; read /home/chenchen/yosys/syn_ys1/rtl.aig; init -z; miter -n; dprove -brjopu;pdr".
+
+Networks are equivalent.  Time =     0.06 sec
+The miters is already solved; skipping the command.
+------------------------------------
+=== ABC 等价性检查执行完毕 ===

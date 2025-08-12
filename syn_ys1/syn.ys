@@ -1,0 +1,18 @@
+
+read_liberty -ignore_miss_func ../lib/ETSCA_N55_H7BH_DTT_PTYPICAL_V1P2_T25.lib   # update this by the liberty used in synthesis
+read_liberty -ignore_miss_func ../lib/ETSCA_N55_H7BR_DTT_PTYPICAL_V1P2_T25.lib   # update this by the liberty used in synthesis
+read_liberty -ignore_miss_func ../lib/ETSCA_N55_H7BL_DTT_PTYPICAL_V1P2_T25.lib   # update this by the liberty used in synthesis
+read_verilog  ../test_case/PPU/rtl/PPU.v
+hierarchy -top PPU
+proc; 
+prep -auto-top; 
+flatten;
+
+synth;
+
+dfflibmap -liberty ../lib/ETSCA_N55_H7BH_DTT_PTYPICAL_V1P2_T25.lib -liberty ../lib/ETSCA_N55_H7BR_DTT_PTYPICAL_V1P2_T25.lib -liberty ../lib/ETSCA_N55_H7BL_DTT_PTYPICAL_V1P2_T25.lib
+abc -liberty ../lib/ETSCA_N55_H7BH_DTT_PTYPICAL_V1P2_T25.lib -liberty ../lib/ETSCA_N55_H7BR_DTT_PTYPICAL_V1P2_T25.lib -liberty ../lib/ETSCA_N55_H7BL_DTT_PTYPICAL_V1P2_T25.lib
+
+stat
+
+write_verilog /home/chenchen/yosys/syn_ys1/PPU_syn.v

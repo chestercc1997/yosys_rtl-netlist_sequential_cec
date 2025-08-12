@@ -1,0 +1,12 @@
+read_liberty -ignore_miss_func lib/ETSCA_N55_H7BH_DTT_PTYPICAL_V1P2_T25.lib   # update this by the liberty used in synthesis
+read_liberty -ignore_miss_func lib/ETSCA_N55_H7BR_DTT_PTYPICAL_V1P2_T25.lib   # update this by the liberty used in synthesis
+read_liberty -ignore_miss_func lib/ETSCA_N55_H7BL_DTT_PTYPICAL_V1P2_T25.lib   # update this by the liberty used in synthesis
+read_verilog -sv /home/chenchen/yosys/test_case/tiny/syn/tiny_syn.v
+prep -auto-top  
+flatten
+techmap
+dffunmap;
+dfflegalize -cell $_DFF_P_ 0
+abc -dff -fast -g AND
+clean -purge
+write_aiger -zinit -map /home/chenchen/yosys/syn_ys/gate.map /home/chenchen/yosys/syn_ys/gate.aig

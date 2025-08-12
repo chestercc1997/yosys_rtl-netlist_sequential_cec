@@ -1,0 +1,9 @@
+read_verilog -sv /home/chenchen/yosys/test_case/tiny/rtl/tiny.v
+hierarchy -top iterative
+proc; 
+prep -auto-top; 
+flatten;
+techmap;
+abc -fast -g AND;
+stat;
+write_aiger -zinit -symbols -map /home/chenchen/yosys/syn_ys/rtl.map /home/chenchen/yosys/syn_ys/rtl.aig

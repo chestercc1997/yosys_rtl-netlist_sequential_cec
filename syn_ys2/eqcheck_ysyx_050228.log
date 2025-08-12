@@ -1,0 +1,25 @@
+=== 开始使用 ABC 进行等价性检查 ===
+Gate AIG: /home/chenchen/yosys/syn_ys2/gate.aig
+RTL AIG:  /home/chenchen/yosys/syn_ys2/rtl.aig
+------------------------------------
+ABC command line: "read /home/chenchen/yosys/syn_ys2/gate.aig; init -z; read /home/chenchen/yosys/syn_ys2/rtl.aig; init -z; miter -n; dprove -brjopu;pdr".
+
+RESOURCE LIMITS: Iterations = 6. Rewriting = no. Fraiging = yes.
+Miter = 5000 (2.0).  Rwr = 3 (1.0).  Fraig = 2 (8.0).  Last = 0.
+ITERATION  1 : Confs =   5000. FraigBTL =   2. 
+SimWords = 32. Rounds = 4. Mem = 15.19 MB.  Classes: Beg = 1217. End = 1217.
+Proof = 0. Counter-example = 0. Fail = 0. FailReal = 0. Zero = 1450.
+Final = 89299. Miter = 89299. Total = 89299. Mux = 0. (Exor = 0.) SatVars = 0.
+AIG simulation   =     0.00 sec
+AIG traversal    =     0.00 sec
+SAT solving      =     0.00 sec
+    Unsat        =     0.00 sec
+    Sat          =     0.00 sec
+    Fail         =     0.00 sec
+Class refining   =     0.00 sec
+TOTAL RUNTIME    =     0.06 sec
+Nodes =   89299.  Levels =  157.  Fraiging    =     0.06 sec
+Networks are equivalent.  Time =     1.11 sec
+The miters is already solved; skipping the command.
+------------------------------------
+=== ABC 等价性检查执行完毕 ===

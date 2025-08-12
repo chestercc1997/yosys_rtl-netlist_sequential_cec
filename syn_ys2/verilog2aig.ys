@@ -1,0 +1,18 @@
+read_verilog -sv /home/chenchen/yosys/test_case/ysyx_050228/rtl/ysyx_050228.v
+hierarchy -top ysyx_050228
+proc; 
+#opt
+
+prep -auto-top; 
+flatten;
+memory_map;
+techmap;
+dffunmap;
+
+dfflegalize -cell $_DFF_P_ 0
+abc -fast -g AND
+stat;
+delete */t:$print
+clean -purge
+stat;
+write_aiger -zinit  -map /home/chenchen/yosys/syn_ys2/rtl.map /home/chenchen/yosys/syn_ys2/rtl.aig
